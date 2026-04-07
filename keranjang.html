@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang Belanja</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICON -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+.navbar{
+    background:#622843;
+}
+
+.table img{
+    width:80px;
+}
+
+.btn-qty{
+    width:35px;
+}
+
+.card-total{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rebeccapurple;
+}
+
+.footer{
+    margin-top:50px;
+    padding:20px;
+    background:#622843;
+    color:white;
+    text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">Rest Chiel</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="produk.html">Produk</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="promo.html">Promo</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="keranjang.html">
+<i class="bi bi-cart"></i> cart
+</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container py-5">
+
+<h2 class="text-center mb-4">Keranjang Belanja</h2>
+
+<div class="table-responsive">
+
+<table class="table table-bordered text-center align-middle">
+
+<thead class="table-dark">
+<tr>
+<th>Gambar</th>
+<th>Produk</th>
+<th>Harga</th>
+<th>Jumlah</th>
+<th>Total</th>
+<th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="cart">
+
+<!-- ITEM 1 -->
+<tr>
+<td><img src="nasgor.jpg.jfif"></td>
+<td>Nasi Goreng</td>
+<td class="price">25000</td>
+<td>
+<button class="btn btn-danger btn-qty minus">-</button>
+<span class="qty">1</span>
+<button class="btn btn-success btn-qty plus">+</button>
+</td>
+<td class="subtotal">25000</td>
+<td>
+<button class="btn btn-danger delete">Hapus</button>
+</td>
+</tr>
+
+<!-- ITEM 2 -->
+<tr>
+<td><img src="latte.jpg.jpeg"></td>
+<td> CoffeLatte</td>
+<td class="price">20000</td>
+<td>
+<button class="btn btn-danger btn-qty minus">-</button>
+<span class="qty">1</span>
+<button class="btn btn-success btn-qty plus">+</button>
+</td>
+<td class="subtotal">20000</td>
+<td>
+<button class="btn btn-danger delete">Hapus</button>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+</div>
+
+<!-- TOTAL -->
+<div class="row justify-content-end">
+<div class="col-md-4">
+
+<div class="card-total">
+
+<h5>Total Belanja</h5>
+<h3 id="total">Rp 0</h3>
+
+<button class="btn btn-warning w-100 mt-3">Checkout</button>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+ <!-- FOOTER -->
+        <footer class="footer pt-5">
+        <div class="container text-center">
+
+        <!-- Footer 3 Kolom -->
+        <div class="row text-start text-md-start mt-4 pb-4">
+
+            <div class="col-md-4 mb-3">
+                <h5 class="text-light fw-bold">Rest Chiel</h5>
+                <p class="footer-text">
+                    Tempat makan enak, nyaman, dan terjangkau untuk semua kalangan.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="text-light fw-bold">Navigasi</h6>
+                <ul class="list-unstyled footer-link">
+                    <li>Home</li>
+                    <li>Produk</li>
+                    <li>Promo</li>
+                    <li>Reservasi</li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h6 class="text-light fw-bold">Kontak</h6>
+                <ul class="list-unstyled footer-text">
+                    <li><i class="bi bi-geo-alt-fill me-2"></i>Jl. Teratai No 2109, Bandung</li>
+                    <li><i class="bi bi-telephone-fill me-2"></i>+62 009 2122 2604</li>
+                    <li><i class="bi bi-envelope-fill me-2"></i>RestChiel@email.com</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="text-center small footer-text mb-3">
+            &copy; 2029 Rest Chiel
+        </p>
+
+    </div>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+// format rupiah
+function rupiah(angka){
+    return "Rp " + angka.toLocaleString("id-ID");
+}
+
+// update total
+function hitungTotal(){
+    let total = 0;
+
+    document.querySelectorAll("#cart tr").forEach(function(row){
+        let harga = parseInt(row.querySelector(".price").innerText);
+        let qty = parseInt(row.querySelector(".qty").innerText);
+        let sub = harga * qty;
+
+        row.querySelector(".subtotal").innerText = sub;
+
+        total += sub;
+    });
+
+    document.getElementById("total").innerText = rupiah(total);
+}
+
+// klik tombol
+document.addEventListener("click", function(e){
+
+    // tambah
+    if(e.target.classList.contains("plus")){
+        let qty = e.target.parentElement.querySelector(".qty");
+        qty.innerText = parseInt(qty.innerText) + 1;
+        hitungTotal();
+    }
+
+    // kurang
+    if(e.target.classList.contains("minus")){
+        let qty = e.target.parentElement.querySelector(".qty");
+        let val = parseInt(qty.innerText);
+
+        if(val > 1){
+            qty.innerText = val - 1;
+            hitungTotal();
+        }
+    }
+
+    // hapus
+    if(e.target.classList.contains("delete")){
+        e.target.closest("tr").remove();
+        hitungTotal();
+    }
+
+});
+
+// jalankan awal
+hitungTotal();
+
+</script>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

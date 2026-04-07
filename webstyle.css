@@ -1,0 +1,248 @@
+body {
+    padding-top: 70px;
+}
+
+.main-color {
+    background-color: #545454;
+}
+
+.navbar {
+    z-index: 9999;
+}
+
+.banner {
+    height: 100vh;
+    background: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.6)
+    ),
+    url('banner18.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Efek hover untuk card */
+#promo .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+#promo .card:hover {
+    transform: scale(1.05); /* Membesar sedikit */
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3); /* Shadow lebih tebal */
+}
+
+/* Efek hover untuk tombol */
+#promo .card .btn {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#promo .card .btn:hover {
+    background-color: #b67292; /* Ganti warna saat hover */
+    transform: scale(1.1); /* Membesar sedikit */
+}
+
+
+.icon-services{
+    width:90px;
+    height: 90px;
+    border: solid #fff 2px;
+    border-radius: 50%;
+    color: #ffff;
+}
+
+/* efek hover card */
+.hovered-card{
+    transition: all .35s ease;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.hovered-card:hover{
+    transform: translateY(-12px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+
+/* gambar zoom halus */
+.card-img-top{
+    height:200px;
+    object-fit:cover;
+    transition: transform .5s ease;
+}
+
+.hovered-card:hover .card-img-top{
+    transform: scale(1.12);
+}
+
+/* judul berubah warna */
+.hovered-card .card-title{
+    transition: .3s;
+}
+
+.hovered-card:hover .card-title{
+    color:#622843 !important;
+    letter-spacing: .5px;
+}
+
+/* harga makin tegas */
+.hovered-card:hover h4{
+    transform: scale(1.08);
+    transition:.3s;
+}
+
+/* deskripsi sedikit muncul */
+.hovered-card .card-text{
+    opacity:.8;
+    transition:.3s;
+}
+
+.hovered-card:hover .card-text{
+    opacity:1;
+}
+
+/* efek klik */
+.hovered-card:active{
+    transform: scale(.97);
+}
+
+.testimony {
+    background-color: #622843;
+}
+
+.testimony-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 15px;
+    padding: 25px;
+    color: white;
+    transition: .3s;
+}
+
+.testimony-card:hover {
+    transform: translateY(-5px);
+    background: #622843;
+}
+
+.testimony-card .quote-icon {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.3);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.testimony-card h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.testimony-card .author {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 12px;
+}
+
+.testimony-card p {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.testimony-card .stars {
+    color: #622843;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+/* subscribe */
+
+.subscribe-content {
+    background-color: rgba(246, 242, 238, 0.7)
+}
+
+.produk-banner {
+    height: 50vh;
+    background: linear-gradient(
+        rgba(111, 78, 55, 0.7),
+        rgba(111, 78, 55, 0.7)
+    ),
+    url('../image/banner.jpg');
+    
+    background-size: cover;
+    background-position: center;
+}
+
+.footer {
+    background: #47172d;
+}
+
+.footer h5,
+.footer h6 {
+    color: #ffffff;
+}
+
+.footer p {
+    color: rgba(255,255,255,0.7);
+}
+
+.footer a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: #b67292;
+}
+
+.footer hr {
+    border-color: rgba(255,255,255,0.2);
+}
+
+.social-icon {
+    font-size: 22px;
+    color: rgba(255,255,255,0.7);
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    color: #b67292;
+}
+
+.footer {
+    background: linear-gradient(to right,#b67292 , #622843);
+}
+
+.footer hr {
+    border-color: #47172d
+}
+
+.footer-text {
+    color: rgba(242, 236, 236, 0.7);
+    font-size: 0.9rem;
+}
+
+.footer-link li {
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-link li:hover {
+    color: #b67292;
+}
+
+.social-icon {
+    font-size: 22px;
+    color: #47172d;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    color: #b67292;
+}
